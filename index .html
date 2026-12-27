@@ -1,0 +1,1334 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Nikita — For My Favorite Person</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #e11d48;
+      --blush: #fff1f2;
+      --gold: #d97706;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #fff1f2 0%, #ffe4e6 42%, #fdf2f8 100%);
+      color: #27131a;
+      overflow-x: hidden;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.75);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(48vh) translateX(28px) rotate(180deg) scale(1);
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-12vh) translateX(-24px) rotate(360deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        transform: scale(0.4) rotate(0deg);
+        opacity: 0.2;
+      }
+      50% {
+        transform: scale(1.25) rotate(90deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes pageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.12, 0.92) rotate(2deg); opacity: 1; }
+    }
+
+    .page-panel {
+      display: none;
+      animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .page-panel.active {
+      display: block;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -10vh;
+      animation: floatUp linear infinite;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #fde68a 55%, transparent 100%);
+      animation: twinkle ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .heart-pulse {
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
+
+    .flame-active {
+      animation: flameFlicker 0.28s ease-in-out infinite;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      box-shadow: 0 22px 55px -18px rgba(190, 24, 93, 0.16);
+    }
+
+    .flip-card {
+      perspective: 1000px;
+    }
+
+    .flip-inner {
+      position: relative;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+    }
+
+    .wax-seal {
+      box-shadow: 0 0 0 8px rgba(225, 29, 72, 0.14), 0 18px 36px -10px rgba(159, 18, 57, 0.55);
+    }
+
+    #scratch-canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-rose-200 selection:text-rose-900">
+  <canvas id="confetti-canvas"></canvas>
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+  <div
+    id="toast-box"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
+  >
+    <div class="px-5 py-3 rounded-full bg-rose-900/95 text-rose-50 text-sm font-medium shadow-xl border border-rose-300/30 flex items-center gap-2">
+      <span id="toast-icon">💖</span>
+      <span id="toast-text">Saved</span>
+    </div>
+  </div>
+
+  <div
+    id="personalize-modal"
+    class="fixed inset-0 z-[65] hidden items-center justify-center bg-rose-950/55 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 space-y-5 relative">
+      <div class="flex items-start justify-between gap-4 border-b border-rose-200 pb-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-rose-500 font-semibold">Vansh's Photo Album</p>
+          <h3 id="modal-title" class="font-serif-romantic text-3xl font-semibold text-rose-950">
+            Nikita's 7 Memory Photos
+          </h3>
+          <p class="text-xs sm:text-sm text-rose-700/85 mt-1">
+            Upload all 7 photos together or one by one. Stored automatically in this browser.
+          </p>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-full bg-rose-100 text-rose-800 text-sm font-semibold hover:bg-rose-200 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="px-4 py-2.5 rounded-full bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 cursor-pointer shadow">
+          <span>📸 Bulk Upload (7 Photos)</span>
+          <input id="modal-bulk-input" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+        <button
+          id="modal-reset-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-full bg-white text-rose-700 border border-rose-200 text-sm font-medium hover:bg-rose-50 cursor-pointer"
+        >
+          Reset Cards
+        </button>
+        <span id="saved-count-badge" class="text-xs font-semibold text-rose-700 bg-rose-100 px-3 py-1.5 rounded-full">
+          0 / 7 photos saved
+        </span>
+      </div>
+
+      <div id="modal-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/75 backdrop-blur-md border-b border-rose-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button id="brand-home-btn" type="button" class="flex items-center gap-2 text-left cursor-pointer group">
+        <span class="text-xl heart-pulse">💝</span>
+        <div>
+          <p class="text-xs font-semibold text-rose-900 group-hover:text-rose-600 transition">Made by Vansh</p>
+          <p id="chapter-label" class="text-[11px] text-rose-600">Page 1 of 10 • Wax Seal</p>
+        </div>
+      </button>
+
+      <nav aria-label="Surprise pages" class="hidden sm:flex items-center gap-1.5">
+        <button data-goto="0" type="button" class="step-dot w-8 h-2 rounded-full bg-rose-600 transition-all cursor-pointer" title="Page 1"></button>
+        <button data-goto="1" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 2"></button>
+        <button data-goto="2" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 3"></button>
+        <button data-goto="3" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 4"></button>
+        <button data-goto="4" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 5"></button>
+        <button data-goto="5" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 6"></button>
+        <button data-goto="6" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 7"></button>
+        <button data-goto="7" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 8"></button>
+        <button data-goto="8" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 9"></button>
+        <button data-goto="9" type="button" class="step-dot w-4 h-2 rounded-full bg-rose-200 transition-all cursor-pointer" title="Page 10"></button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="open-personalize-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-semibold transition cursor-pointer"
+        >
+          📸 Photos
+        </button>
+        <button
+          id="sound-toggle-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-full bg-white border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-50 transition cursor-pointer"
+          aria-pressed="true"
+        >
+          🔊 Chimes On
+        </button>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-rose-100">
+      <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 transition-all duration-500" style="width: 10%;"></div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-28">
+    
+    <section id="page-0" class="page-panel active">
+      <div class="glass-card rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-rose-300/30 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-200/40 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-2xl mx-auto space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold border border-rose-200">
+            <span>✨</span>
+            <span>Made by Vansh for Nikita</span>
+          </div>
+
+          <h1 class="font-script text-5xl sm:text-7xl text-rose-600 leading-tight">
+            For My Cutest Nikita
+          </h1>
+
+          <p class="font-serif-romantic italic text-xl sm:text-3xl text-rose-950/90 leading-relaxed">
+            Ten little pages of surprises — break the wax seal and step into every moment I made for you.
+          </p>
+
+          <div class="pt-4 flex flex-col items-center gap-4">
+            <button
+              id="open-envelope-btn"
+              type="button"
+              class="wax-seal w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-rose-600 via-rose-700 to-rose-900 text-rose-50 flex flex-col items-center justify-center gap-1 border-4 border-amber-300/70 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            >
+              <span class="text-3xl">💌</span>
+              <span class="font-serif-romantic text-lg font-semibold tracking-wide">Open Vansh's</span>
+              <span class="text-[11px] uppercase tracking-widest text-amber-200">Surprise</span>
+            </button>
+            <p class="text-xs text-rose-700/80">
+              Use <span class="font-semibold">Next / Back</span>, <span class="font-semibold">← / →</span>, or swipe.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="page-1" class="page-panel">
+      <div class="glass-card rounded-3xl p-7 sm:p-12 text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold border border-rose-200">
+          <span>🎂 Page 2 • Birthday Wish &amp; Love Letter</span>
+        </div>
+
+        <h2 class="font-script text-5xl sm:text-7xl text-rose-600">
+          Happy Birthday, Nikita
+        </h2>
+
+        <div class="max-w-2xl mx-auto rounded-3xl bg-white/90 border border-rose-200 p-6 sm:p-9 text-left space-y-4 font-serif-romantic text-xl sm:text-2xl text-rose-950 leading-relaxed shadow-sm">
+          <p class="font-semibold text-rose-600">My dearest Nikita,</p>
+          <p>
+            Happy birthday to the girl who makes everything softer and brighter. You are <span class="font-semibold text-rose-700">so very cute</span>, you truly are <span class="underline decoration-rose-300">my day</span>, and being with you is my favorite way to live.
+          </p>
+          <p>
+            May this year bring you gentle mornings, loud laughs, warm hugs, and every dream you whisper at night.
+          </p>
+          <p class="font-script text-3xl text-rose-600 pt-2">Always yours, Vansh</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="page-2" class="page-panel">
+      <div class="glass-card rounded-3xl p-7 sm:p-12 text-center space-y-7 relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold border border-amber-200">
+          <span>🕯️ Page 3 • Make a Wish</span>
+        </div>
+
+        <h2 class="font-script text-5xl sm:text-6xl text-rose-600">
+          Blow Out Your Birthday Candle
+        </h2>
+
+        <div class="max-w-sm mx-auto rounded-3xl bg-gradient-to-b from-rose-50 to-amber-50/70 border border-rose-200/80 p-6 space-y-4 shadow-inner">
+          <div class="flex flex-col items-center">
+            <div id="candle-flame" class="text-3xl flame-active select-none" aria-hidden="true">🔥</div>
+            <div class="w-3 h-10 rounded-full bg-gradient-to-b from-amber-200 to-rose-400 -mt-1 shadow-sm"></div>
+            <div class="w-44 h-12 rounded-t-2xl bg-gradient-to-r from-pink-300 via-rose-300 to-pink-300 border-b-4 border-rose-400/60 flex items-center justify-center text-rose-900 font-script text-2xl">
+              Nikita
+            </div>
+            <div class="w-52 h-14 rounded-b-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 text-white flex items-center justify-center text-xs tracking-widest uppercase font-semibold shadow-md">
+              Made by Vansh ❤️
+            </div>
+          </div>
+
+          <button
+            id="blow-candle-btn"
+            type="button"
+            class="w-full py-3 px-5 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl active:scale-95 transition cursor-pointer"
+          >
+            🌬️ Blow Candle &amp; Ring Chimes
+          </button>
+          <p id="wish-status-text" class="text-xs sm:text-sm text-rose-800 font-medium">
+            Close your eyes, cutie — tap when you're ready.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="page-3" class="page-panel space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold mb-2">
+              📸 Page 4 • 7 Memory Slots
+            </span>
+            <h2 class="font-serif-romantic text-3xl sm:text-4xl font-semibold text-rose-900">
+              Nikita's Memory Reel
+            </h2>
+            <p class="text-xs sm:text-sm text-rose-700/85 mt-1">
+              Swipe or use arrows to view all 7 slots, or tap Photos to upload yours.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="prev-slide-btn" type="button" class="p-3 rounded-full bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 cursor-pointer">←</button>
+            <span id="slide-counter" class="text-sm font-semibold text-rose-800 px-2">1 / 7</span>
+            <button id="next-slide-btn" type="button" class="p-3 rounded-full bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 cursor-pointer">→</button>
+            <button id="toggle-autoplay-btn" type="button" class="px-3.5 py-2 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold hover:bg-rose-200 cursor-pointer">Pause</button>
+          </div>
+        </div>
+
+        <div
+          id="slideshow-stage"
+          class="relative rounded-2xl overflow-hidden bg-rose-950/5 border border-rose-200 aspect-[4/3] sm:aspect-[16/9] touch-pan-y"
+        >
+          <img id="slideshow-img" src="" alt="Memory slide" class="w-full h-full object-cover" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-rose-950/85 via-rose-950/40 to-transparent p-5 sm:p-7 text-white">
+            <p id="slideshow-title" class="font-serif-romantic text-2xl sm:text-3xl font-semibold"></p>
+            <p id="slideshow-caption" class="text-xs sm:text-sm text-rose-100 mt-1"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="page-4" class="page-panel">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-semibold">
+            🖼️ Page 5 • 3D Polaroid Flip Cards
+          </span>
+          <h2 class="font-serif-romantic text-3xl sm:text-5xl font-semibold text-rose-900">
+            Tap Any Card to Flip
+          </h2>
+          <p class="text-sm text-rose-700/85">Every Polaroid holds a secret note from Vansh on the back.</p>
+        </div>
+        <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    
+    <section id="page-5" class="page-panel">
+      <div class="glass-card rounded-3xl p-6 sm:p-12 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">
+            ✨ Page 6 • Scratch to Reveal
+          </span>
+          <h2 class="font-serif-romantic text-3xl sm:text-5xl font-semibold text-rose-900">
+            Vansh's Hidden Letter
+          </h2>
+          <p class="text-sm text-rose-700/85">Rub the golden foil or tap Reveal Now.</p>
+        </div>
+
+        <div class="relative max-w-2xl mx-auto rounded-3xl overflow-hidden border-2 border-amber-300/80 shadow-lg bg-gradient-to-br from-rose-50 via-white to-amber-50 min-h-[340px] flex items-center">
+          <div class="p-7 sm:p-10 space-y-4 font-serif-romantic text-xl sm:text-2xl text-rose-950 leading-relaxed">
+            <p class="font-semibold text-rose-600">For Nikita,</p>
+            <p>
+              Even on quiet days, your voice is my favorite melody. You are so very cute, you are my day, and loving you is the best way to live.
+            </p>
+            <p class="font-script text-3xl text-rose-600 pt-2">With all my heart, Vansh</p>
+          </div>
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full"></canvas>
+        </div>
+
+        <div class="text-center">
+          <button
+            id="reveal-letter-btn"
+            type="button"
+            class="px-6 py-2.5 rounded-full bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 cursor-pointer transition"
+          >
+            Reveal Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="page-6" class="page-panel">
+      <div class="glass-card rounded-3xl p-7 sm:p-12 text-center space-y-7">
+        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold">
+          🫙 Page 7 • Compliment Jar
+        </div>
+
+        <h2 class="font-script text-5xl sm:text-6xl text-rose-600">
+          Reasons Vansh Adores You
+        </h2>
+
+        <div class="max-w-xl mx-auto rounded-3xl bg-white/90 border border-rose-200 p-6 sm:p-8 space-y-5 shadow-sm">
+          <div class="text-5xl heart-pulse">🫙</div>
+          <p id="compliment-display" class="font-serif-romantic italic text-2xl sm:text-3xl text-rose-900 min-h-[4.5rem] flex items-center justify-center">
+            Tap the jar to pull a sweet note from Vansh.
+          </p>
+          <button
+            id="pull-compliment-btn"
+            type="button"
+            class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 text-white font-semibold text-sm sm:text-base shadow-md hover:scale-[1.03] active:scale-95 transition cursor-pointer"
+          >
+            💕 Pull a Cute Note
+          </button>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="page-7" class="page-panel space-y-8">
+      <div class="glass-card rounded-3xl p-7 sm:p-12 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">
+            🎟️ Page 8 • Love Coupons
+          </span>
+          <h2 class="font-serif-romantic text-4xl sm:text-5xl font-semibold text-rose-900">
+            Redeemable Promises
+          </h2>
+          <p class="text-sm text-rose-700/85">Tap any coupon to redeem it anytime.</p>
+        </div>
+        <div id="coupons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-7 sm:p-12 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">
+            ✉️ Open-When Envelopes
+          </span>
+          <h2 class="font-serif-romantic text-3xl sm:text-4xl font-semibold text-rose-900">
+            Notes for Every Mood
+          </h2>
+        </div>
+        <div id="envelopes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    
+    <section id="page-8" class="page-panel">
+      <div class="glass-card rounded-3xl p-7 sm:p-12 space-y-6 max-w-2xl mx-auto">
+        <div class="text-center space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-semibold">
+            💗 Page 9 • Our Vibe Quiz
+          </span>
+          <h2 class="font-serif-romantic text-4xl font-semibold text-rose-900">
+            How Well Do You Know Our Vibe?
+          </h2>
+        </div>
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    
+    <section id="page-9" class="page-panel space-y-8">
+      <div class="rounded-3xl p-7 sm:p-12 text-center space-y-6 bg-gradient-to-b from-slate-950 via-indigo-950 to-rose-950 text-rose-50 relative overflow-hidden border border-amber-300/30 shadow-2xl">
+        <canvas id="wish-sky-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        <div class="relative z-10 max-w-xl mx-auto space-y-5">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-semibold">
+            🌠 Page 10 • Shooting Star Wish Launcher
+          </span>
+          <h2 class="font-script text-5xl sm:text-6xl text-amber-200">
+            Launch Your Birthday Wish
+          </h2>
+          <p class="font-serif-romantic italic text-xl sm:text-2xl text-rose-100">
+            Write a wish for the year ahead and send it streaking across your sky.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="wish-input"
+              type="text"
+              maxlength="120"
+              placeholder="e.g., More sunset walks with Vansh..."
+              class="flex-1 px-4 py-3 rounded-full bg-white/15 border border-white/25 text-white placeholder:text-rose-200/70 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300"
+            />
+            <button
+              id="launch-wish-btn"
+              type="button"
+              class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-semibold text-sm shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer"
+            >
+              🌠 Launch Star
+            </button>
+          </div>
+          <p id="wish-launched-note" class="text-sm text-amber-200 min-h-[1.5rem]"></p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-7 sm:p-12 text-center space-y-6">
+        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold">
+          💝 Finale Keepsake Card
+        </div>
+
+        <h2 class="font-script text-5xl sm:text-6xl text-rose-600">
+          Happy Birthday, Nikita
+        </h2>
+
+        <p class="font-serif-romantic text-2xl sm:text-3xl font-semibold text-rose-950 max-w-2xl mx-auto">
+          Every year with you is my favorite day and the best way to live.
+        </p>
+
+        <div class="max-w-md mx-auto text-left space-y-2">
+          <label for="vansh-signoff-input" class="text-xs font-semibold uppercase tracking-wider text-rose-600">
+            Vansh's Sign-Off
+          </label>
+          <input
+            id="vansh-signoff-input"
+            type="text"
+            value="Forever yours, Vansh ❤️"
+            class="w-full px-4 py-2.5 rounded-2xl bg-white border border-rose-200 text-rose-900 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="replay-fireworks-btn"
+            type="button"
+            class="px-6 py-3 rounded-full bg-rose-900 text-rose-50 font-semibold text-sm shadow hover:bg-rose-800 cursor-pointer transition"
+          >
+            🎆 Replay Fireworks
+          </button>
+          <button
+            id="copy-share-btn"
+            type="button"
+            class="px-6 py-3 rounded-full bg-white text-rose-700 border border-rose-200 font-semibold text-sm shadow hover:bg-rose-50 cursor-pointer transition"
+          >
+            💌 Copy Wish
+          </button>
+          <button
+            id="export-snapshot-btn"
+            type="button"
+            class="px-6 py-3 rounded-full bg-amber-500 text-white font-semibold text-sm shadow hover:bg-amber-600 cursor-pointer transition"
+          >
+            📦 Export index.html
+          </button>
+        </div>
+
+        <p id="finale-signoff-preview" class="font-script text-3xl text-rose-600">
+          Forever yours, Vansh ❤️
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-white/85 backdrop-blur-md border-t border-rose-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button
+        id="prev-page-btn"
+        type="button"
+        class="px-5 py-2.5 rounded-full bg-white border border-rose-200 text-rose-800 text-sm font-semibold hover:bg-rose-50 disabled:opacity-40 cursor-pointer transition"
+      >
+        ← Back
+      </button>
+      <span id="bottom-page-indicator" class="text-xs sm:text-sm font-medium text-rose-700">
+        1 / 10 • Made by Vansh
+      </span>
+      <button
+        id="next-page-btn"
+        type="button"
+        class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 text-white text-sm font-semibold shadow hover:shadow-md cursor-pointer transition"
+      >
+        Next Surprise →
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'nikita_birthday_photos_vansh_v1';
+
+    const PAGES = [
+      { label: 'Page 1 of 10 • Wax Seal', indicator: '1 / 10 • Made by Vansh' },
+      { label: 'Page 2 of 10 • Birthday Wish', indicator: '2 / 10 • Love Letter' },
+      { label: 'Page 3 of 10 • Candle Wish', indicator: '3 / 10 • Birthday Candle' },
+      { label: 'Page 4 of 10 • 7 Memories', indicator: '4 / 10 • Photo Reel' },
+      { label: 'Page 5 of 10 • Polaroids', indicator: '5 / 10 • Flip Cards' },
+      { label: 'Page 6 of 10 • Secret Letter', indicator: '6 / 10 • Scratch Card' },
+      { label: 'Page 7 of 10 • Compliment Jar', indicator: '7 / 10 • Cute Notes' },
+      { label: 'Page 8 of 10 • Coupons & Notes', indicator: '8 / 10 • Promises' },
+      { label: 'Page 9 of 10 • Our Vibe Quiz', indicator: '9 / 10 • Trivia' },
+      { label: 'Page 10 of 10 • Star Wish & Finale', indicator: '10 / 10 • Keepsake' }
+    ];
+
+    const MEMORIES = [
+      { id: 1, title: 'Cherry Blossom Walk', filename: '1000170524.png', caption: 'Walking under falling pink petals with the cutest smile beside me.', secret: 'Vansh: Your smile beats every sakura tree.', accent: 'fbcfe8', text: '9d174d' },
+      { id: 2, title: 'Ice Cream Date', filename: '1000170523.png', caption: 'Sweet cones, sunny skies, and you making my day even sweeter.', secret: 'Vansh: Still sweeter than strawberry swirl.', accent: 'fde68a', text: '92400e' },
+      { id: 3, title: 'Under the Stars', filename: '1000170522.png', caption: 'Shooting stars and lantern light — my favorite night with Nikita.', secret: 'Vansh: I wished for you on every star.', accent: 'c7d2fe', text: '3730a3' },
+      { id: 4, title: 'Waterfall & Rainbow', filename: '1000170521.png', caption: 'A rainbow over the falls, and still nothing shines brighter than you.', secret: 'Vansh: My favorite view is always you.', accent: 'bae6fd', text: '075985' },
+      { id: 5, title: 'Flower Smile', filename: '1000170520.png', caption: 'So very cute with that flower — pure grace and warmth.', secret: 'Vansh: Peak cuteness unlocked.', accent: 'fecdd3', text: '9f1239' },
+      { id: 6, title: 'Heart Puzzle', filename: '1000170525.png', caption: 'Every piece fits together when I am with you, my love.', secret: 'Vansh: You completed my heart.', accent: 'f5d0fe', text: '86198f' },
+      { id: 7, title: 'Missing Piece Card', filename: '1000170526.png', caption: 'You are the missing piece of my heart — every way to live.', secret: 'Vansh: Happy birthday, my favorite person.', accent: 'fed7aa', text: '9a3412' }
+    ];
+
+    const COMPLIMENTS = [
+      'Nikita, you are seriously so very cute — even when you are just blinking!',
+      'You are my day, my sunshine, and my favorite notification.',
+      'Being with you is the best way to live every single morning.',
+      'Nobody laughs or lights up a room quite like you do.',
+      'Vansh made this whole 10-page world just to see that adorable smile of yours.'
+    ];
+
+    const COUPONS = [
+      { id: 'c1', title: 'Unlimited Ice Cream Cones', desc: 'Redeemable anytime Vansh spots a dessert shop with you.' },
+      { id: 'c2', title: 'VIP Forehead Kiss & Hug', desc: 'Zero cooldown, valid during busy days or late nights.' },
+      { id: 'c3', title: 'Sunset Walk & Playlist', desc: 'You pick every song and every stop along the route.' },
+      { id: 'c4', title: 'One Free "Vansh Agrees"', desc: 'Instant win on movie nights or food debates.' }
+    ];
+
+    const ENVELOPES = [
+      { title: 'When You Miss Me', note: 'Close your eyes for three seconds — I am already thinking about how cute you are.' },
+      { title: 'When You Smile', note: 'That smile is literally my day. Never stop shining, Nikita.' },
+      { title: 'For Tonight', note: 'Sleep well knowing you are loved deeply and have the best way to live ahead.' }
+    ];
+
+    const QUIZ = [
+      {
+        q: "What is Vansh's favorite part of every day?",
+        options: ['Talking to Nikita', 'Traffic jams', 'Alarm clocks'],
+        answer: 0
+      },
+      {
+        q: 'How cute is Nikita according to this page?',
+        options: ['A little cute', 'Off the charts cute', 'Still loading'],
+        answer: 1
+      }
+    ];
+
+    function createPlaceholderUrl(memory) {
+      return `https://placehold.co/960x720/${memory.accent}/${memory.text}?text=${encodeURIComponent(memory.filename)}`;
+    }
+
+    let currentPage = 0;
+    let currentSlide = 0;
+    let isAutoplay = true;
+    let soundEnabled = true;
+    let audioCtx = null;
+    let photoUrls = MEMORIES.map((m) => createPlaceholderUrl(m));
+    let customFlags = Array(MEMORIES.length).fill(false);
+
+    function playChime(type = 'page') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const notes = type === 'celebrate'
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : [587.33, 880];
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          const start = audioCtx.currentTime + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.07, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.48);
+        });
+      } catch (e) {}
+    }
+
+    function showToast(message, icon = '💖') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    function loadSavedPhotos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return;
+        parsed.forEach((dataUrl, idx) => {
+          if (idx < MEMORIES.length && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+            photoUrls[idx] = dataUrl;
+            customFlags[idx] = true;
+          }
+        });
+      } catch (e) {}
+    }
+
+    function savePhotos() {
+      try {
+        const payload = photoUrls.map((url, idx) => (customFlags[idx] ? url : null));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        showToast('Photo loaded (browser storage full).', '⚠️');
+      }
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const count = customFlags.filter(Boolean).length;
+      const badge = document.getElementById('saved-count-badge');
+      if (badge) badge.textContent = `${count} / ${MEMORIES.length} photos saved`;
+    }
+
+    function goToPage(index) {
+      currentPage = Math.max(0, Math.min(PAGES.length - 1, index));
+      document.querySelectorAll('.page-panel').forEach((panel, idx) => {
+        panel.classList.toggle('active', idx === currentPage);
+      });
+
+      document.querySelectorAll('.step-dot').forEach((dot, idx) => {
+        const active = idx === currentPage;
+        dot.classList.toggle('w-8', active);
+        dot.classList.toggle('bg-rose-600', active);
+        dot.classList.toggle('w-4', !active);
+        dot.classList.toggle('bg-rose-200', !active);
+      });
+
+      document.getElementById('chapter-label').textContent = PAGES[currentPage].label;
+      document.getElementById('bottom-page-indicator').textContent = PAGES[currentPage].indicator;
+      document.getElementById('progress-bar-fill').style.width = `${((currentPage + 1) / PAGES.length) * 100}%`;
+
+      document.getElementById('prev-page-btn').disabled = currentPage === 0;
+      document.getElementById('next-page-btn').textContent =
+        currentPage === PAGES.length - 1 ? 'Replay From Start ↻' : 'Next Surprise →';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      playChime(currentPage === 2 || currentPage === 9 ? 'celebrate' : 'page');
+      triggerCelebrateBurst(60);
+
+      if (currentPage === 5) {
+        initScratchCard();
+      }
+    }
+
+    function initAmbientAnimations() {
+      const layer = document.getElementById('ambient-layer');
+      const glyphs = ['💖', '🌸', '💕', '✨', '🌷', '💗'];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-item';
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${14 + Math.random() * 18}px`;
+        el.style.animationDuration = `${9 + Math.random() * 10}s`;
+        el.style.animationDelay = `${-Math.random() * 12}s`;
+        layer.appendChild(el);
+      }
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle-dot';
+        const size = 4 + Math.random() * 7;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${2 + Math.random() * 3.5}s`;
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        layer.appendChild(dot);
+      }
+    }
+
+    function renderPolaroids() {
+      const grid = document.getElementById('polaroid-grid');
+      grid.innerHTML = '';
+
+      MEMORIES.forEach((memory, idx) => {
+        const card = document.createElement('article');
+        card.className = 'flip-card cursor-pointer select-none';
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+
+        card.innerHTML = `
+          <div class="flip-inner rounded-2xl shadow-sm">
+            <div class="flip-face bg-white p-3 rounded-2xl border border-rose-200/80">
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-rose-50">
+                <img src="${photoUrls[idx]}" alt="${memory.title}" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 text-rose-700 text-[11px] font-semibold">
+                  #${memory.id} ${memory.filename}
+                </span>
+              </div>
+              <div class="pt-3 pb-1 px-1 flex items-center justify-between">
+                <span class="font-serif-romantic text-xl font-semibold text-rose-900">${memory.title}</span>
+                <span class="text-[11px] text-rose-500 font-medium">Tap to flip ↻</span>
+              </div>
+            </div>
+            <div class="flip-back bg-gradient-to-br from-rose-600 to-pink-500 text-white p-6 rounded-2xl flex flex-col justify-center items-center text-center gap-2">
+              <span class="text-2xl">💌</span>
+              <h3 class="font-serif-romantic text-2xl font-semibold">${memory.title}</h3>
+              <p class="text-sm text-rose-50">${memory.caption}</p>
+              <p class="text-xs italic text-amber-200 pt-1">${memory.secret}</p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderModalSlots() {
+      const grid = document.getElementById('modal-slots-grid');
+      grid.innerHTML = '';
+      MEMORIES.forEach((memory, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 border border-rose-200';
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${photoUrls[idx]}" alt="${memory.filename}" class="w-12 h-12 rounded-xl object-cover border border-rose-100 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-rose-900 truncate">#${memory.id} ${memory.filename}</p>
+              <p class="text-[11px] text-rose-600 truncate">${customFlags[idx] ? 'Custom photo saved' : 'Default card'}</p>
+            </div>
+          </div>
+          <label class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 cursor-pointer shrink-0">
+            Upload
+            <input type="file" accept="image/*" class="hidden" />
+          </label>
+        `;
+        row.querySelector('input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) applyUploadedFile(idx, file);
+        });
+        grid.appendChild(row);
+      });
+    }
+
+    function applyUploadedFile(index, file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result !== 'string') return;
+        photoUrls[index] = reader.result;
+        customFlags[index] = true;
+        savePhotos();
+        renderPolaroids();
+        renderModalSlots();
+        updateSlideshow();
+        showToast(`Saved ${MEMORIES[index].filename}`, '📸');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateSlideshow() {
+      const memory = MEMORIES[currentSlide];
+      document.getElementById('slideshow-img').src = photoUrls[currentSlide];
+      document.getElementById('slideshow-title').textContent = `${memory.title} — ${memory.filename}`;
+      document.getElementById('slideshow-caption').textContent = memory.caption;
+      document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${MEMORIES.length}`;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % MEMORIES.length;
+      updateSlideshow();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + MEMORIES.length) % MEMORIES.length;
+      updateSlideshow();
+    }
+
+    function renderCoupons() {
+      const grid = document.getElementById('coupons-grid');
+      grid.innerHTML = '';
+      COUPONS.forEach((c) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'text-left p-5 rounded-2xl bg-white/90 border-2 border-dashed border-rose-300 hover:border-rose-500 transition cursor-pointer space-y-1';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-serif-romantic text-2xl font-semibold text-rose-900">${c.title}</span>
+            <span class="coupon-badge px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">Tap to Redeem</span>
+          </div>
+          <p class="text-sm text-rose-700/85">${c.desc}</p>
+        `;
+        card.addEventListener('click', () => {
+          const badge = card.querySelector('.coupon-badge');
+          badge.textContent = 'Redeemed 💖';
+          badge.className = 'coupon-badge px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-semibold';
+          playChime('celebrate');
+          triggerCelebrateBurst(40);
+          showToast(`Redeemed: ${c.title}`, '🎟️');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderEnvelopes() {
+      const grid = document.getElementById('envelopes-grid');
+      grid.innerHTML = '';
+      ENVELOPES.forEach((env) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'p-6 rounded-2xl bg-gradient-to-br from-white to-rose-50 border border-rose-200 hover:shadow-md transition cursor-pointer text-center space-y-3';
+        card.innerHTML = `
+          <div class="text-4xl">✉️</div>
+          <p class="font-serif-romantic text-2xl font-semibold text-rose-900">${env.title}</p>
+          <p class="env-body text-sm text-rose-700">Tap to open note</p>
+        `;
+        card.addEventListener('click', () => {
+          card.querySelector('.env-body').textContent = env.note;
+          card.classList.add('ring-2', 'ring-rose-400');
+          playChime('page');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      QUIZ.forEach((item, qIdx) => {
+        const box = document.createElement('div');
+        box.className = 'p-5 rounded-2xl bg-white/90 border border-rose-200 space-y-3';
+        box.innerHTML = `<p class="font-semibold text-rose-950">${qIdx + 1}. ${item.q}</p>`;
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap gap-2';
+        const feedback = document.createElement('p');
+        feedback.className = 'text-xs font-semibold text-rose-600 min-h-[1rem]';
+
+        item.options.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold border border-rose-200 cursor-pointer transition';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (oIdx === item.answer) {
+              feedback.textContent = 'Spot on! 💖';
+              playChime('celebrate');
+              triggerCelebrateBurst(35);
+            } else {
+              feedback.textContent = 'Try the cutest answer!';
+              playChime('page');
+            }
+          });
+          row.appendChild(btn);
+        });
+        box.appendChild(row);
+        box.appendChild(feedback);
+        container.appendChild(box);
+      });
+    }
+
+    function launchShootingStar(wishText) {
+      const canvas = document.getElementById('wish-sky-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      let t = 0;
+      function draw() {
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        for (let i = 0; i < 36; i++) {
+          const sx = (i * 97) % Math.max(1, rect.width);
+          const sy = (i * 53) % Math.max(1, rect.height);
+          ctx.fillStyle = `rgba(255, 250, 230, ${0.35 + ((i + t) % 5) * 0.12})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const x = rect.width * 0.15 + t * 14;
+        const y = rect.height * 0.2 + t * 5;
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.95)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x - 65, y - 22);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        t++;
+        if (t < 42) requestAnimationFrame(draw);
+      }
+      draw();
+      playChime('celebrate');
+      document.getElementById('wish-launched-note').textContent = `Wish sent: "${wishText}" ✨`;
+    }
+
+    function initScratchCard() {
+      const canvas = document.getElementById('scratch-canvas');
+      const parent = canvas.parentElement;
+      const rect = parent.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#f59e0b');
+      grad.addColorStop(0.5, '#fde68a');
+      grad.addColorStop(1, '#e11d48');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#4c0519';
+      ctx.font = '600 22px "Cormorant Garamond", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Scratch here to read Vansh’s secret note ✨', canvas.width / 2, canvas.height / 2);
+
+      let scratching = false;
+      function scratchAt(clientX, clientY) {
+        const r = canvas.getBoundingClientRect();
+        const x = clientX - r.left;
+        const y = clientY - r.top;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 28, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      canvas.onpointerdown = (e) => { scratching = true; scratchAt(e.clientX, e.clientY); };
+      canvas.onpointermove = (e) => { if (scratching) scratchAt(e.clientX, e.clientY); };
+      window.addEventListener('pointerup', () => { scratching = false; });
+    }
+
+    function revealLetterNow() {
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      playChime('celebrate');
+      showToast('Secret letter unlocked!', '💌');
+    }
+
+    function triggerCelebrateBurst(count = 120) {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const colors = ['#e11d48', '#fb7185', '#f472b6', '#fbbf24', '#fde68a', '#ffffff'];
+      const particles = Array.from({ length: count }, () => ({
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 80,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -6 - Math.random() * 10,
+        gravity: 0.28 + Math.random() * 0.14,
+        size: 6 + Math.random() * 8,
+        rotation: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.22,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      let frameId;
+      function step() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.99;
+          p.rotation += p.vr;
+          p.life -= 0.012;
+          if (p.life > 0 && p.y < window.innerHeight + 40) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        if (alive) frameId = requestAnimationFrame(step);
+        else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          cancelAnimationFrame(frameId);
+        }
+      }
+      step();
+    }
+
+    function copyShareWish() {
+      const wishText =
+        'Happy Birthday, Nikita! 💖 Made by Vansh — you are so very cute, my day, and my happy way to live.';
+      const temp = document.createElement('textarea');
+      temp.value = wishText;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      showToast('Wish copied!', '💌');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedPhotos();
+      initAmbientAnimations();
+      renderPolaroids();
+      renderModalSlots();
+      renderCoupons();
+      renderEnvelopes();
+      renderQuiz();
+      updateSlideshow();
+      updateSavedBadge();
+
+      setInterval(() => {
+        if (isAutoplay && currentPage === 3) nextSlide();
+      }, 4200);
+
+      document.getElementById('open-envelope-btn').addEventListener('click', () => goToPage(1));
+      document.getElementById('brand-home-btn').addEventListener('click', () => goToPage(0));
+
+      document.getElementById('prev-page-btn').addEventListener('click', () => goToPage(currentPage - 1));
+      document.getElementById('next-page-btn').addEventListener('click', () => {
+        if (currentPage === PAGES.length - 1) goToPage(0);
+        else goToPage(currentPage + 1);
+      });
+
+      document.querySelectorAll('.step-dot').forEach((dot) => {
+        dot.addEventListener('click', () => goToPage(Number(dot.dataset.goto || 0)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') goToPage(Math.min(PAGES.length - 1, currentPage + 1));
+        if (e.key === 'ArrowLeft') goToPage(Math.max(0, currentPage - 1));
+      });
+
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? '🔊 Chimes On' : '🔇 Muted';
+        soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+        if (soundEnabled) playChime('page');
+      });
+
+      const modal = document.getElementById('personalize-modal');
+      document.getElementById('open-personalize-btn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('modal-bulk-input').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        files.slice(0, MEMORIES.length).forEach((file, idx) => applyUploadedFile(idx, file));
+      });
+      document.getElementById('modal-reset-btn').addEventListener('click', () => {
+        photoUrls = MEMORIES.map((m) => createPlaceholderUrl(m));
+        customFlags = Array(MEMORIES.length).fill(false);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        updateSavedBadge();
+        renderPolaroids();
+        renderModalSlots();
+        updateSlideshow();
+        showToast('Reset all 7 photo cards.', '🔄');
+      });
+
+      document.getElementById('blow-candle-btn').addEventListener('click', () => {
+        const flame = document.getElementById('candle-flame');
+        flame.classList.remove('flame-active');
+        flame.textContent = '💨';
+        document.getElementById('wish-status-text').textContent = 'Wish sent to the universe! 🎉💖';
+        playChime('celebrate');
+        triggerCelebrateBurst(160);
+        showToast('Happy Birthday, Nikita!', '🎂');
+      });
+
+      document.getElementById('next-slide-btn').addEventListener('click', nextSlide);
+      document.getElementById('prev-slide-btn').addEventListener('click', prevSlide);
+      document.getElementById('toggle-autoplay-btn').addEventListener('click', (e) => {
+        isAutoplay = !isAutoplay;
+        e.target.textContent = isAutoplay ? 'Pause' : 'Play';
+      });
+
+      const stage = document.getElementById('slideshow-stage');
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 40) dx < 0 ? nextSlide() : prevSlide();
+      }, { passive: true });
+
+      document.getElementById('reveal-letter-btn').addEventListener('click', revealLetterNow);
+
+      let complimentIdx = 0;
+      document.getElementById('pull-compliment-btn').addEventListener('click', () => {
+        document.getElementById('compliment-display').textContent = COMPLIMENTS[complimentIdx % COMPLIMENTS.length];
+        complimentIdx++;
+        playChime('page');
+        triggerCelebrateBurst(45);
+      });
+
+      document.getElementById('launch-wish-btn').addEventListener('click', () => {
+        const input = document.getElementById('wish-input');
+        const text = (input.value || 'Happiness and love for Nikita').trim();
+        launchShootingStar(text);
+        showToast('Shooting star launched!', '🌠');
+      });
+
+      const signoffInput = document.getElementById('vansh-signoff-input');
+      signoffInput.addEventListener('input', () => {
+        document.getElementById('finale-signoff-preview').textContent =
+          signoffInput.value.trim() || 'Forever yours, Vansh ❤️';
+      });
+
+      document.getElementById('replay-fireworks-btn').addEventListener('click', () => {
+        playChime('celebrate');
+        triggerCelebrateBurst(180);
+        showToast('Fireworks for Nikita!', '🎆');
+      });
+
+      document.getElementById('copy-share-btn').addEventListener('click', copyShareWish);
+
+      document.getElementById('export-snapshot-btn').addEventListener('click', () => {
+        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported index.html!', '📦');
+      });
+    });
+  </script>
+</body>
+</html>
+```
